@@ -1,6 +1,6 @@
-# NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS — Hybrid GGPO Rollback + Netcode v3.0
+# NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS — Hybrid GGPO Rollback + Netcode v3.1
 
-Amélioration complète du mode en ligne pour **NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS** (PC / Steam) combinant **GGPO Rollback hybride**, **Audio Rollback**, **Lockstep v3.0**, **HUD télémétrie en combat**, **Live Chat en direct** et **correctifs complets de stabilité**.
+Amélioration complète du mode en ligne pour **NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS** (PC / Steam) combinant **GGPO Rollback hybride**, **Audio Rollback**, **Menu Netcode & Délai en jeu (`F5`)**, **Lockstep v3.0**, **HUD télémétrie en combat**, **Live Chat en direct** et **correctifs complets de stabilité**.
 
 > [!IMPORTANT]
 > **Version du jeu requise : `NSUNSC.exe` v1.71 (Steam Windows x64).**  
@@ -12,10 +12,11 @@ Amélioration complète du mode en ligne pour **NARUTO X BORUTO Ultimate Ninja S
 ## Sommaire
 
 - [Téléchargement](#téléchargement)
-- [Nouveautés et différences par rapport à la v2.10](#nouveautés-et-différences-par-rapport-à-la-v210)
-- [Installation et mise à jour depuis la v2.10](#installation-et-mise-à-jour-depuis-la-v210)
+- [Nouveautés de la v3.1](#nouveautés-de-la-v31)
+- [Installation et mise à jour depuis la v3.0 / v2.10](#installation-et-mise-à-jour-depuis-la-v30--v210)
 - [Fonctionnement hybride et compatibilité en ligne](#fonctionnement-hybride-et-compatibilité-en-ligne)
-- [Guide du HUD en combat](#guide-du-hud-en-combat)
+- [Menu Netcode & Délai en jeu (touche F5)](#menu-netcode--délai-en-jeu-touche-f5)
+- [Guide du HUD en combat (F7 / F8)](#guide-du-hud-en-combat-f7--f8)
 - [Guide du Live Chat (touche T)](#guide-du-live-chat-touche-t)
 - [Guide complet de configuration (netcode_config.ini)](#guide-complet-de-configuration-netcode_configini)
 - [Préréglages recommandés](#préréglages-recommandés)
@@ -27,42 +28,48 @@ Amélioration complète du mode en ligne pour **NARUTO X BORUTO Ultimate Ninja S
 ## Téléchargement
 
 1. Ouvrez **[Releases → Latest](https://github.com/Dali999999999/Storm-Connections-Online-Crash-Fix-Netcode-Overhaul/releases/latest)**.
-2. Téléchargez **`StormConnections_HybridRollback_v3.0.zip`** (et `SHA256SUMS.txt` si vous souhaitez contrôler les empreintes).
+2. Téléchargez **`StormConnections_HybridRollback_v3.1.zip`** (et `SHA256SUMS.txt` si vous souhaitez contrôler les empreintes).
 
 ---
 
-## Nouveautés et différences par rapport à la v2.10
+## Nouveautés de la v3.1
 
-La **v3.0** est une refonte majeure qui ajoute le **vrai Rollback Netcode (GGPO + Audio)** au-dessus de tout ce qui existait déjà en v2.10, tout en restant rétrocompatible avec les joueurs en **Lockstep** :
+La **v3.1** apporte un **Menu Netcode en jeu**, de nouvelles options de latence/stabilité et plusieurs correctifs majeurs de crashs et de saccades sur la base de la **v3.0** :
 
-| Fonctionnalité | v2.10 | v3.0 (Hybrid Rollback + Netcode) |
-| :--- | :--- | :--- |
-| **Type de netcode** | Lockstep uniquement (attente mutuelle à chaque frame) | **GGPO Rollback hybride (1–7 frames)** entre joueurs v3.0 + repli transparent vers **Lockstep v3.0** face aux joueurs sans mod / versions antérieures |
-| **Audio Rollback** | ❌ Non | ✅ **Audio Rollback CRIWARE ADX2** : évite les sons doublés ou fantômes lors des rollbacks |
-| **Délai dynamique en match** | ❌ Fixe pour tout le combat | ✅ **`RollbackDynamicDelay = 1`** : augmente le délai en cas de pic de ping puis redescend automatiquement au calme |
-| **Lobbies avec spectateurs** | Lockstep uniquement | ✅ **Compatible Rollback** pour les 2 combattants grâce au streaming de frames confirmées aux spectateurs |
-| **HUD télémétrie en combat** | ❌ Aucun | ✅ **HUD D3D11 en temps réel** avec 2 styles : **`Modern`** (carte compacte) ou **`Classic`** (barre fine pleine largeur) |
-| **Live Chat libre** | Basique | ✅ **Interface Modern Glass (`French` / `English`)**, saisie AZERTY / accents / `Ctrl+V`, **14 émojis couleur** (`Alt+1`..`Alt+9`, shortcodes ou clic), messages natifs + toasts en combat |
-| **Stabilité lobby 30 / 60 FPS** | ❌ Bug d'annonce 30 FPS possible | ✅ Empêche les fausses annonces/bascules 30 FPS en lobby, corrige la cadence fenêtrée à 30 Hz et bascule proprement en Lockstep v3 en cas de vrai désaccord 30/60 FPS |
-| **Cadence & anti-gigue avancé** | Pacer 60 Hz de base | ✅ Pacer 60,000 Hz haute précision sans dérive, DXGI `MaxFrameLatency = 1`, MMCSS *Games*, Wi-Fi Gaming Anti-Lag, Fast-NACK, redondance UDP 3 frames |
-| **Correctifs de crashs en ligne** | SteamFriends, Lobby, NetFes, TaskMgr, VFX, SpSkill | ✅ Tout ce qui était en v2.10 **+** protection complète du module **QoS** et garde **TaskManager::UpdateRange** |
+| Nouveauté / Correctif | Détail |
+| :--- | :--- |
+| **Menu Netcode & Délai en jeu (`F5`)** | Interface native C++/Direct2D pour ajuster **en plein combat** le plancher de délai Rollback (`+` / `−` / `Auto`) et modifier/sauvegarder `netcode_config.ini` sans fermer le jeu |
+| **Menu Quitter en salle sans pénalité** | Ajoute une confirmation **`Start → Quitter (Oui / Non)`** en **Match personnalisé, Infini, Ligue et Tournoi** (désactivé en Classé/Amical matchmaking pour éviter toute pénalité) |
+| **Raccourcis HUD (`F8` / `F7`)** | **`F8`** affiche/masque le HUD en combat · **`F7`** bascule la carte `Modern` entre mode détaillé (2 lignes) et mini (1 ligne) |
+| **Mode très faible délai (`RollbackLowFrameMode`)** | Optionnel (`0` par défaut) : autorise le délai dynamique local à descendre jusqu'à **`0F`** sur connexion très stable (`≤ 45 ms` RTT, jitter `≤ 4 ms`) |
+| **Protection BGM (`RollbackMusicGuard`)** | Activé par défaut (`1`) : exclut les banques/cues BGM CRI `@UTF` de l'audio spéculatif pendant les rollbacks et réessaie une fois un démarrage BGM échoué |
+| **Pacer adaptatif & manette rapide** | **`EnableAdaptiveWake = 1`** (auto-calibration de la marge de réveil 60 Hz jusqu'à `+650 µs`) et **`EnableFastGamepad = 1`** (évite les sondages `XInputGetState` sur les emplacements déconnectés) |
+| **Ligue 4P / Tournoi 4P & 8P renforcés** | Synchronisation parallèle durcie (unicast `0x09`, spectateurs scopés par groupe, gardes hôte éliminé & CPU) |
+| **Correctif crash `nuccMemoryObject`** | Garde-fou cross-pool `EXCL:Pool02:Ui -> Pool01:App` éliminant les crashs `0xC0000005` (`+0x139961E`) et `ucrtbase!abort` (`0xC0000409`) |
+| **Correctif saccades `mmMemory1` (`mmA`)** | Contourne la liste libre O(N) responsable de pics frame-time pouvant dépasser `60 ms/frame` |
+| **Correctif crash spectateur (`C55`)** | Garde null-pointer dans `ccNetInputBuffer::InsertFrameInput` (`+0x10ED15F`) éliminant le crash en mode spectateur |
+
+### Rappel de la base v3.0 (vs v2.10)
+- **GGPO Rollback hybride (1–7 frames)** entre joueurs moddés (y compris avec spectateurs) + repli transparent vers **Lockstep v3.0** face aux joueurs non moddés.
+- **Audio Rollback CRIWARE ADX2** & délai dynamique en match (`RollbackDynamicDelay = 1`).
+- **Live Chat (`T`)**, rendu DX11 faible latence (`MaxFrameLatency = 1`), Wi-Fi Gaming Anti-Lag, redondance UDP 3 frames et correctifs de crashs online (`SteamFriends`, `QoS`, `NetFes`, `ccTaskManager`, `VFX`, `SpSkill`, lobby 30/60 FPS, *Merci de patienter*).
 
 ---
 
-## Installation et mise à jour depuis la v2.10
+## Installation et mise à jour depuis la v3.0 / v2.10
 
 1. **Fermez complètement** *NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS*.
-2. Ouvrez **`StormConnections_HybridRollback_v3.0.zip`**.
+2. Ouvrez **`StormConnections_HybridRollback_v3.1.zip`**.
 3. Copiez **`d3dcompiler_47.dll`** et **`netcode_config.ini`** dans le dossier d'installation du jeu, à côté de `NSUNSC.exe` :
    ```text
    ...\SteamLibrary\steamapps\common\NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS\
    ```
-   *(Si vous venez de la v2.10 ou d'une version antérieure, **remplacez les deux fichiers** : `netcode_config.ini` contient les nouvelles sections `[Rollback]` et `[LiveChat]`.)*
+   *(Remplacez les deux fichiers pour profiter des nouvelles clés `v3.1` dans `netcode_config.ini`.)*
 4. Lancez le jeu normalement via Steam.
 
 ### Vérifier que le mod est actif
 - Dès le premier combat en ligne, le HUD apparaît dans le coin supérieur droit (`RollbackShowHud = 1`).
-- Un fichier journal **`storm_netcode.log`** est créé à côté de `NSUNSC.exe` (`EnableFileLog = 1`) avec l'état de chargement de la v3.0 et vos statistiques de match.
+- Un fichier journal **`storm_netcode.log`** est créé à côté de `NSUNSC.exe` (`EnableFileLog = 1`) avec l'état de chargement de la `v3.1` et vos statistiques de match.
 
 ---
 
@@ -70,21 +77,28 @@ La **v3.0** est une refonte majeure qui ajoute le **vrai Rollback Netcode (GGPO 
 
 | Situation en match | Mode activé automatiquement | Ce que cela change pour vous |
 | :--- | :--- | :--- |
-| **Vous (v3.0) vs Adversaire (v3.0)** en 1v1 (avec ou sans spectateurs) | **GGPO Rollback** (`RB AUTO` / `ROLLBACK` / `RB + SPEC`) | Rollback jusqu'à `7` frames, délai très bas (`1..7f` adaptatif ou manuel), zéro gel sur les micro-pertes et audio synchronisé |
-| **Vous (v3.0) vs Adversaire sans mod** (ou ancienne version `v2.x`) | **Lockstep v3.0** (`LOCKSTEP`) | Bascule automatique sans aucune surcharge rollback. Vos correctifs de crash, le rendu DX11, le Wi-Fi Anti-Lag, la redondance UDP et le délai optimisé (si vous êtes hôte) restent actifs |
+| **Vous (v3.1) vs Adversaire (v3.1/v3.0)** en 1v1 (avec ou sans spectateurs) | **GGPO Rollback** (`RB AUTO` / `ROLLBACK` / `RB + SPEC`) | Rollback jusqu'à `7` frames, délai très bas (`1..7f` adaptatif ou manuel, `0F` possible avec `RollbackLowFrameMode = 1`), zéro gel sur micro-pertes et audio synchronisé |
+| **Vous (v3.1) vs Adversaire sans mod** (ou ancienne version `v2.x`) | **Lockstep v3.0** (`LOCKSTEP`) | Bascule automatique sans aucune surcharge rollback. Vos correctifs de crash, le rendu DX11, le Wi-Fi Anti-Lag, la redondance UDP et le délai optimisé (si vous êtes hôte) restent actifs |
 | **Vous êtes spectateur** | **Lockstep Spectateur** (`LS + SPEC`) | Compatible avec les combats GGPO Rollback comme avec les combats Lockstep |
 | **Match avec `RollbackPolicy = Auto` à ping très bas & stable** | **Lockstep v3.0** | En dessous des seuils `RollbackAutoRttMs` et `RollbackAutoJitterMs`, privilégie Lockstep sans rollback |
 | **Désaccord moteur réel 30 FPS vs 60 FPS** | **Lockstep v3.0** | Bascule préventive avant le combat pour éviter toute désynchronisation Frame 0 |
 
 ---
 
-## Guide du HUD en combat
+## Menu Netcode & Délai en jeu (touche F5)
 
-Le HUD s'affiche automatiquement pendant les combats en ligne (`RollbackShowHud = 1`).  
-Vous pouvez choisir son apparence dans `[Rollback]` via **`RollbackHudStyle`** :
+Appuyez sur **`F5`** (configurable via `NetcodeMenuKey`) à tout moment dans le jeu :
+- **En combat (contrôle live)** : ajustez votre plancher de délai Rollback (`−` / `+` / `Auto`) pour stabiliser instantanément une connexion instable sans réduire l'équité du match.
+- **Avant match (éditeur `netcode_config.ini`)** : modifiez directement `RollbackPolicy`, `RollbackDelayProfile`, `RollbackInputDelay`, `ForcedDelayFrames` (Lockstep) et `RollbackHudStyle`, puis cliquez sur **Sauvegarder INI**.
 
-- **`Modern`** *(par défaut)* : carte compacte sur 2 lignes en haut à droite. Idéal en 1080p, 1440p et 4K.
-- **`Classic`** : barre horizontale fine et très lisible sur une seule ligne le long du bord supérieur. Recommandé sur les petites résolutions ou les écrans étroits.
+---
+
+## Guide du HUD en combat (F7 / F8)
+
+Le HUD s'affiche automatiquement pendant les combats en ligne (`RollbackShowHud = 1`).
+- **`F8`** : afficher / masquer le HUD (`HudToggleKey`)
+- **`F7`** : basculer la vue `Modern` entre détaillée (2 lignes) et mini (1 ligne) (`HudDetailsKey`)
+- **`RollbackHudStyle`** : **`Modern`** *(par défaut)* ou **`Classic`** *(barre horizontale fine sur 1 ligne, recommandée sur petites résolutions)*.
 
 ### Légende des badges et indicateurs
 
@@ -116,9 +130,7 @@ Les messages sont transmis sur le canal Steam P2P `42` : les joueurs non moddés
 ### Options dans `[LiveChat]`
 - **`EnableLiveChat`** (`1` = activé, `0` = désactivé)
 - **`LiveChatKey`** : touche pour ouvrir/fermer la barre de saisie (`T` par défaut ; exemples : `T`, `Y`, `U`, `F8`, `TAB`, `INSERT`, ou code virtuel hexadécimal comme `0x54`)
-- **`LiveChatLanguage`** : langue de l'interface du Live Chat :
-  - **`French`** *(par défaut)*
-  - **`English`**
+- **`LiveChatLanguage`** : langue de l'interface du Live Chat et du menu `F5` (`French` par défaut ou `English`)
 
 ### Émojis rapides et raccourcis (`14` émojis couleur)
 Lorsque la barre de chat est ouverte, vous pouvez cliquer sur un émoji, utiliser **`Alt+1` à `Alt+9`**, ou taper son shortcode :
@@ -144,24 +156,31 @@ Lorsque la barre de chat est ouverte, vous pouvez cliquer sur un émoji, utilise
 
 ## Guide complet de configuration (`netcode_config.ini`)
 
-Modifiez `netcode_config.ini` à côté de `NSUNSC.exe` (le jeu lit ce fichier au démarrage).  
+Modifiez `netcode_config.ini` à côté de `NSUNSC.exe` (le jeu lit ce fichier au démarrage, et le menu **`F5`** permet d'en ajuster les paramètres principaux directement en jeu).  
 Si le fichier est supprimé, le mod le recrée automatiquement avec ses valeurs par défaut.
 
 ### 1. Section `[Rollback]` *(paramètres principaux)*
 
 | Clé | Défaut | Valeurs possibles | Effet |
 | :--- | :---: | :--- | :--- |
-| **`RollbackPolicy`** | `Always` | `Always`, `Auto`, `Off` | `Always` active GGPO Rollback sur tous les 1v1 moddé-vs-moddé *(recommandé)*. `Auto` reste en Lockstep sous les seuils ping/gigue et passe en Rollback au-dessus. `Off` force Lockstep v3 pur |
-| **`RollbackDelayProfile`** | `GoodPC` | `GoodPC`, `Standard`, `LowEnd` | Courbe de délai automatique quand `RollbackInputDelay = -1` (voir détail ci-dessous) |
-| **`RollbackInputDelay`** | `-1` | `-1` ou `0..8` | `-1` = délai adaptatif selon le ping réel et le profil. `0..8` = délai fixe en frames (négocié en `max(local, adversaire)`, désactive `RollbackDynamicDelay`) |
-| **`RollbackDynamicDelay`** | `1` | `1` ou `0` | Actif si `RollbackInputDelay = -1`. `1` augmente vite le délai lors des pics réseau/stalls et le redescend en douceur au calme *(recommandé)*. `0` garde le délai calculé au début du match |
+| **`RollbackPolicy`** | `Always` | `Always`, `Auto`, `Off` | `Always` active GGPO Rollback sur tous les 1v1 moddé-vs-moddé *(recommandé)*. `Auto` reste en Lockstep sous les seuils ping/gigue. `Off` force Lockstep v3 pur |
+| **`RollbackDelayProfile`** | `GoodPC` | `GoodPC`, `Standard`, `LowEnd` | Courbe de délai automatique quand `RollbackInputDelay = -1` |
+| **`RollbackInputDelay`** | `-1` | `-1` ou `0..8` | `-1` = adaptatif selon le ping réel et le profil. `0..8` = délai fixe en frames (négocié en `max(local, adversaire)`, désactive `RollbackDynamicDelay`) |
+| **`RollbackDynamicDelay`** | `1` | `1` ou `0` | Actif si `RollbackInputDelay = -1`. `1` augmente vite le délai lors des pics réseau et le redescend en douceur au calme *(recommandé)* |
+| **`RollbackLowFrameMode`** | `0` | `0` ou `1` | Optionnel : `1` autorise le délai dynamique local à descendre à `0F` sur lien très stable (`≤ 45 ms`, gigue `≤ 4 ms`) ; `0` garde le plancher `1F` |
+| **`RollbackMusicGuard`** | `1` | `1` ou `0` | Exclut les banques/cues BGM CRI `@UTF` de l'audio spéculatif pendant les rollbacks et réessaie une fois un démarrage BGM échoué |
 | **`RollbackMaxFrames`** | `7` | `1..7` | Nombre maximal de frames que GGPO peut ré-simuler lors d'un rollback *(laisser à `7`)* |
 | **`RollbackAutoRttMs`** | `45` | entier (ms) | Seuil de ping à partir duquel `RollbackPolicy = Auto` engage le Rollback |
 | **`RollbackAutoJitterMs`** | `8` | entier (ms) | Seuil de gigue à partir duquel `RollbackPolicy = Auto` engage le Rollback |
+| **`EnableNetcodeMenu`** | `1` | `1` ou `0` | Active le menu Netcode & Délai en jeu (`F5`) |
+| **`NetcodeMenuKey`** | `F5` | Touche ou hex | Raccourci d'ouverture du menu Netcode & Délai |
 | **`RollbackShowHud`** | `1` | `1` ou `0` | Affiche (`1`) ou masque (`0`) le HUD télémétrie en combat en ligne |
 | **`RollbackHudStyle`** | `Modern` | `Modern`, `Classic` | `Modern` = carte 2 lignes en haut à droite ; `Classic` = barre fine pleine largeur en haut |
+| **`HudDetails`** | `1` | `1` ou `0` | État initial du mode détaillé (`1` = 2 lignes, `0` = mini 1 ligne) |
+| **`HudToggleKey`** | `119` | Code VK (`119` = `F8`) | Touche pour afficher / masquer le HUD |
+| **`HudDetailsKey`** | `118` | Code VK (`118` = `F7`) | Touche pour basculer détaillé / mini |
 | **`EnableDebugHotkeys`** | `0` | `0` ou `1` | Laissez à **`0`** en ligne. (`1` active les outils de diagnostic hors ligne `F9` / `F10` / `Shift+F10` / `Ctrl+F10`) |
-| **`SimLatencyMs`**, **`SimJitterMs`**, **`SimPacketLossPct`** | `0` | `0` en jeu normal | Simulateur de mauvaise connexion pour tests uniquement — **laisser à `0` en ligne** |
+| **`SimLatencyMs`**, **`SimJitterMs`**, **`SimPacketLossPct`** | `0` | `0` en jeu normal | Simulateur réseau pour tests — **laisser à `0` en ligne** |
 | **`LoopbackLocalPort`**, **`LoopbackPeerPort`** | `0` | `0` en jeu normal | Ports UDP loopback pour tests locaux — **laisser à `0` en ligne** |
 
 #### Détail des profils `RollbackDelayProfile` (à 60 FPS quand `RollbackInputDelay = -1`)
@@ -183,7 +202,7 @@ Si le fichier est supprimé, le mod le recrée automatiquement avec ses valeurs 
 | :--- | :---: | :--- | :--- |
 | **`EnableLiveChat`** | `1` | `1` ou `0` | Active ou désactive le chat en direct (Canal 42) |
 | **`LiveChatKey`** | `T` | Touche ou hex (`0x54`) | Raccourci pour ouvrir la zone de texte en lobby ou en combat |
-| **`LiveChatLanguage`** | `French` | `French`, `English` | Change la langue de l'interface du Live Chat |
+| **`LiveChatLanguage`** | `French` | `French`, `English` | Change la langue de l'interface du Live Chat et du menu `F5` |
 
 ---
 
@@ -201,8 +220,9 @@ Si le fichier est supprimé, le mod le recrée automatiquement avec ses valeurs 
 
 | Clé | Défaut | Effet |
 | :--- | :---: | :--- |
-| **`FixOnlinePersonaCrash`** | `1` | Active les protections contre les crashs en ligne (`SteamFriends`, sockets UDP, slots lobby, clavier virtuel, `TaskManager`, VFX, `NetFes`, `SpSkill`, `QoS`) |
+| **`FixOnlinePersonaCrash`** | `1` | Active les protections contre les crashs en ligne (`SteamFriends`, sockets UDP, slots lobby, clavier virtuel, `TaskManager`, VFX, `NetFes`, `SpSkill`, `QoS`, `nuccMemoryObject`, spectateur `C55`) |
 | **`FixLobbyWaitDeadlock`** | `1` | Débloque la fenêtre infinie *« Merci de patienter »* et stabilise les lobbies Endless / Personnalisés |
+| **`EnableBattleQuitMenu`** | `1` | Ajoute la confirmation `Start → Quitter (Oui / Non)` dans les salles sans pénalité (Personnalisé, Infini, Ligue, Tournoi) |
 
 ---
 
@@ -227,6 +247,8 @@ Si le fichier est supprimé, le mod le recrée automatiquement avec ses valeurs 
 | **`MaxFrameLatency`** | `1` | Taille max de la file DXGI en combat (`1` recommandé) |
 | **`EnableSchedulerBoost`** | `1` | Désactive EcoQoS / Timer-Coalescing (Win 11), verrouille le timer noyau à 1 ms, enregistre le thread principal en MMCSS *Games* et évite le blocage sur le Cœur 0 |
 | **`EnablePrecisionFramePacer`** | `1` | Remplace la boucle imprécise du jeu par un pacer `WaitableTimer` haute précision (`60,000 Hz` ou `30,000 Hz`) |
+| **`EnableAdaptiveWake`** | `1` | Auto-calibre la marge de réveil du pacer (`+0..650 µs`) lors des réveils tardifs de Windows pour des frametimes stables |
+| **`EnableFastGamepad`** | `1` | Évite les sondages `XInputGetState` inutiles sur les emplacements manette déconnectés (rafraîchissement instantané au branchement USB) |
 | **`BypassNon60HzVsyncJudder`** | `0` | `0` garde la VSync sans déchirement *(recommandé)*. Passez à `1` uniquement si vous jouez en fenêtré sur écran 75/100/144/165 Hz et ressentez des saccades VSync |
 
 ---
